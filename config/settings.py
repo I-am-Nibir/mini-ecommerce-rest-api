@@ -1,6 +1,7 @@
+import os
 from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = "django-insecure-module23-dev-only-change-in-production"
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'dev-only-insecure-key-change-in-production')
 DEBUG = True
 ALLOWED_HOSTS = ["*"]
 INSTALLED_APPS = [
